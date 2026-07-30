@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GDG on Campus PCE</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /*==================================================
+                    RESET
+        ==================================================*/
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            font-family:"Inter",sans-serif;
+
+            background:#F6F8FC;
+
+            color:#202124;
+
+            overflow-x:hidden;
+
+        }
+
+        a{
+
+            text-decoration:none;
+
+        }
+
+        img{
+
+            display:block;
+
+            max-width:100%;
+
+        }
+
+        /*==================================================
+                            NAVBAR
+        ==================================================*/
+
+        nav{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:78px;
+
+            background:#FFFFFF;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:0 70px;
+
+            box-shadow:0 5px 25px rgba(0,0,0,.08);
+
+            z-index:1000;
+
+            transition:.35s;
+
+        }
+
+        /*-----------------------------------------*/
+
+        .logo{
+
+            width:230px;
+
+            height:44px;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+        }
+
+        /*-----------------------------------------*/
+
+        .logo img{
+
+            height:42px;
+
+            width:auto;
+
+        }
+
+        /*-----------------------------------------*/
+
+        nav ul{
+
+            list-style:none;
+
+            display:flex;
+
+            gap:42px;
+
+        }
+
+        /*-----------------------------------------*/
+
+        nav ul li a{
+
+            color:#333;
+
+            font-weight:500;
+
+            transition:.3s;
+
+        }
+
+        nav ul li a:hover{
+
+            color:#1A73E8;
+
+        }
+
+        /*-----------------------------------------*/
+
+        .joinBtn{
+
+            background:#1A73E8;
+
+            color:white;
+
+            padding:14px 24px;
+
+            border-radius:12px;
+
+            font-weight:600;
+
+            transition:.3s;
+
+        }
+
+        .joinBtn:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:0 12px 30px rgba(26,115,232,.30);
+
+        }
+		/*==================================================
+							HERO SECTION
+		==================================================*/
+
+		.hero{
+
+				margin-top:78px;
+
+				min-height:95vh;
+
+				padding:80px 70px;
+
+				display:grid;
+
+				grid-template-columns:1.1fr .9fr;
+
+				align-items:center;
+
+				gap:70px;
+
+				background:
+				radial-gradient(circle at top,
+				#18305F 0%,
+				#0A1224 45%,
+				#050912 100%);
+
+				color:white;
+
+				position:relative;
+
+				overflow:hidden;
+
+		}
+
+		.hero::before{
+
+				content:"";
+
+				position:absolute;
+
+				width:900px;
+
+				height:900px;
+
+				border-radius:50%;
+
+				border:1px solid rgba(255,255,255,.05);
+
+				top:-350px;
+
+				left:-220px;
+
+		}
+
+		.hero::after{
+
+				content:"";
+
+				position:absolute;
+
+				width:500px;
+
+				height:500px;
+
+				right:-180px;
+
+				top:-120px;
+
+				border-radius:50%;
+
+				background:
+				radial-gradient(
+				rgba(66,133,244,.18),
+				transparent 70%);
+
+				filter:blur(25px);
+
+		}
+
+		/*--------------------------------------*/
+
+		.heroContent{
+
+				position:relative;
+
+				z-index:2;
+
+		}
+
+		.badge{
+
+				display:inline-block;
+
+				padding:8px 18px;
+
+				border-radius:50px;
+
+				border:1px solid rgba(255,255,255,.20);
+
+				background:rgba(255,255,255,.04);
+
+				font-size:13px;
+
+				letter-spacing:1px;
+
+				font-weight:600;
+
+		}
+
+		.heroContent h1{
+
+				font-size:64px;
+
+				font-weight:800;
+
+				line-height:1.05;
+
+				margin-top:25px;
+
+		}
+
+		.gradientText{
+
+				background:
+				linear-gradient(
+				90deg,
+				#4285F4,
+				#8AB4F8);
+
+				-webkit-background-clip:text;
+
+				color:transparent;
+
+		}
+
+		.heroContent p{
+
+				margin-top:30px;
+
+				max-width:720px;
+
+				font-size:20px;
+
+				line-height:1.8;
+
+				color:#D5DBE8;
+
+		}
+
+		/*--------------------------------------*/
+
+		.stats{
+
+				display:flex;
+
+				gap:45px;
+
+				margin-top:45px;
+
+		}
+
+		.statCard{
+
+				display:flex;
+
+				flex-direction:column;
+
+				gap:5px;
+
+		}
+
+		.statCard h2{
+
+				font-size:32px;
+
+				font-weight:800;
+
+		}
+
+		.statCard span{
+
+				color:#AEB8CF;
+
+		}
+
+		/*--------------------------------------*/
+
+		.heroButtons{
+
+				display:flex;
+
+				flex-wrap:wrap;
+
+				gap:18px;
+
+				margin-top:45px;
+
+		}
+
+		.primaryButton{
+
+				background:#1A73E8;
+
+				color:white;
+
+				padding:17px 30px;
+
+				border-radius:12px;
+
+				font-weight:600;
+
+				transition:.35s;
+
+		}
+
+		.primaryButton:hover{
+
+				transform:translateY(-4px);
+
+				box-shadow:
+				0 14px 30px
+				rgba(26,115,232,.35);
+
+		}
+
+		.secondaryButton{
+
+				padding:17px 30px;
+
+				border-radius:12px;
+
+				border:1px solid rgba(255,255,255,.18);
+
+				color:white;
+
+				backdrop-filter:blur(12px);
+
+				transition:.35s;
+
+		}
+
+		.secondaryButton:hover{
+
+				background:
+				rgba(255,255,255,.08);
+
+				transform:translateY(-4px);
+
+		}
+
+		/*--------------------------------------*/
+
+		.heroImage{
+
+				display:flex;
+
+				justify-content:center;
+
+				align-items:center;
+
+				position:relative;
+
+				z-index:2;
+
+		}
+
+		.heroImage img{
+
+				width:100%;
+
+				max-width:560px;
+
+				animation:floating 5s ease-in-out infinite;
+
+				filter:
+				drop-shadow(
+				0 20px 35px
+				rgba(0,0,0,.35));
+
+		}
+
+		@keyframes floating{
+
+				0%{
+
+						transform:translateY(0px);
+
+				}
+
+				50%{
+
+						transform:translateY(-12px);
+
+				}
+
+				100%{
+
+						transform:translateY(0px);
+
+				}
+
+		}
+
+		/*==================================================
+						ABOUT SECTION
+		==================================================*/
+
+		.about{
+
+				padding:100px 70px;
+
+				background:#F6F8FC;
+
+		}
+
+		.sectionTitle{
+
+				font-size:48px;
+
+				font-weight:800;
+
+				text-align:center;
+
+				color:#202124;
+
+				margin-bottom:18px;
+
+		}
+
+		.sectionSubtitle{
+
+				max-width:850px;
+
+				margin:0 auto 70px;
+
+				text-align:center;
+
+				font-size:19px;
+
+				line-height:1.8;
+
+				color:#5F6368;
+
+		}
+
+		/*--------------------------------------*/
+
+		.featureGrid{
+
+				display:grid;
+
+				grid-template-columns:
+				repeat(4,1fr);
+
+				gap:30px;
+
+		}
+
+		.featureCard{
+
+				background:white;
+
+				padding:35px;
+
+				border-radius:22px;
+
+				box-shadow:
+				0 10px 30px
+				rgba(0,0,0,.08);
+
+				transition:.35s;
+
+				cursor:pointer;
+
+		}
+
+		.featureCard:hover{
+
+				transform:
+				translateY(-10px);
+
+				box-shadow:
+				0 18px 40px
+				rgba(0,0,0,.12);
+
+		}
+
+		.featureIcon{
+
+				width:75px;
+
+				height:75px;
+
+				border-radius:50%;
+
+				display:flex;
+
+				justify-content:center;
+
+				align-items:center;
+
+				font-size:32px;
+
+				color:white;
+
+				margin-bottom:25px;
+
+		}
+
+		.blue{
+
+				background:#4285F4;
+
+		}
+
+		.green{
+
+				background:#34A853;
+
+		}
+
+		.yellow{
+
+				background:#FBBC05;
+
+		}
+
+		.red{
+
+				background:#EA4335;
+
+		}
+
+		.featureCard h3{
+
+				font-size:24px;
+
+				margin-bottom:15px;
+
+				color:#202124;
+
+		}
+
+		.featureCard p{
+
+				color:#5F6368;
+
+				line-height:1.8;
+
+		}
+
+		/*==================================================
+						WHAT WE DO
+		==================================================*/
+
+		.whatWeDo{
+
+				margin-top:90px;
+
+				background:white;
+
+				padding:60px;
+
+				border-radius:28px;
+
+				box-shadow:
+				0 10px 35px
+				rgba(0,0,0,.08);
+
+		}
+
+		.activityGrid{
+
+				display:grid;
+
+				grid-template-columns:
+				repeat(6,1fr);
+
+				gap:25px;
+
+				margin-top:45px;
+
+		}
+
+		.activity{
+
+				text-align:center;
+
+				padding:25px;
+
+				border-radius:18px;
+
+				transition:.3s;
+
+		}
+
+		.activity:hover{
+
+				background:#F1F4F9;
+
+				transform:
+				translateY(-6px);
+
+		}
+
+		.activity i{
+
+				font-size:42px;
+
+				display:block;
+
+				margin-bottom:18px;
+
+		}
+
+		.activity h4{
+
+				font-size:18px;
+
+				color:#202124;
+
+				font-weight:600;
+
+		}
+
+		.activity p{
+
+				margin-top:10px;
+
+				font-size:15px;
+
+				color:#666;
+
+				line-height:1.6;
+
+		}
+
+		/*==================================================
+						FOOTER
+		==================================================*/
+
+		footer{
+
+				background:#0B1220;
+
+				color:#B8C0D3;
+
+				padding:70px;
+
+				text-align:center;
+
+		}
+
+		footer h2{
+
+				font-size:32px;
+
+				color:white;
+
+				margin-bottom:20px;
+
+		}
+
+		footer p{
+
+				max-width:700px;
+
+				margin:auto;
+
+				line-height:1.8;
+
+		}
+
+		.footerLinks{
+
+				display:flex;
+
+				justify-content:center;
+
+				gap:35px;
+
+				margin-top:35px;
+
+				flex-wrap:wrap;
+
+		}
+
+		.footerLinks a{
+
+				color:#B8C0D3;
+
+				transition:.3s;
+
+		}
+
+		.footerLinks a:hover{
+
+				color:#4285F4;
+
+		}
+
+		/*==================================================
+						SCROLL ANIMATIONS
+		==================================================*/
+
+		.fadeUp{
+
+				opacity:0;
+
+				transform:translateY(40px);
+
+				transition:1s;
+
+		}
+
+		.fadeUp.show{
+
+				opacity:1;
+
+				transform:translateY(0);
+
+		}
+
+		/*==================================================
+						UTILITY CLASSES
+		==================================================*/
+
+		.center{
+
+				text-align:center;
+
+		}
+
+		.container{
+
+				width:min(1300px,92%);
+
+				margin:auto;
+
+		}
+
+		/*==================================================
+						RESPONSIVE
+		==================================================*/
+
+		@media (max-width:1200px){
+
+				.featureGrid{
+
+						grid-template-columns:repeat(2,1fr);
+
+				}
+
+				.activityGrid{
+
+						grid-template-columns:repeat(3,1fr);
+
+				}
+
+		}
+
+		@media (max-width:992px){
+
+				nav{
+
+						padding:0 30px;
+
+				}
+
+				nav ul{
+
+						display:none;
+
+				}
+
+				.hero{
+
+						grid-template-columns:1fr;
+
+						text-align:center;
+
+						padding:130px 40px 70px;
+
+				}
+
+				.heroContent p{
+
+						margin-left:auto;
+
+						margin-right:auto;
+
+				}
+
+				.stats{
+
+						justify-content:center;
+
+						flex-wrap:wrap;
+
+				}
+
+				.heroButtons{
+
+						justify-content:center;
+
+				}
+
+				.heroImage{
+
+						margin-top:50px;
+
+				}
+
+		}
+
+		@media (max-width:768px){
+
+				.about{
+
+						padding:70px 30px;
+
+				}
+
+				.featureGrid{
+
+						grid-template-columns:1fr;
+
+				}
+
+				.activityGrid{
+
+						grid-template-columns:repeat(2,1fr);
+
+				}
+
+				.whatWeDo{
+
+						padding:35px;
+
+				}
+
+				.sectionTitle{
+
+						font-size:36px;
+
+				}
+
+				.heroContent h1{
+
+						font-size:46px;
+
+				}
+
+				.heroContent p{
+
+						font-size:18px;
+
+				}
+
+		}
+
+		@media (max-width:500px){
+
+				.activityGrid{
+
+						grid-template-columns:1fr;
+
+				}
+
+				.hero{
+
+						padding:120px 20px 50px;
+
+				}
+
+				.heroButtons{
+
+						flex-direction:column;
+
+				}
+
+				.primaryButton,
+
+				.secondaryButton{
+
+						width:100%;
+
+						text-align:center;
+
+				}
+
+				footer{
+
+						padding:50px 25px;
+
+				}
+
+		}
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        <img src="GDG-Lockup-1Line-Black_vMWBFT9.svg" alt="GDG Logo">
+
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="https://developers.google.com/" target="_blank">
+                About GDG
+            </a>
+        </li>
+
+        <li>
+            <a href="https://developers.google.com/" target="_blank">
+                Chapters
+            </a>
+        </li>
+
+        <li>
+            <a href="https://developers.google.com/" target="_blank">
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="https://developers.google.com/" target="_blank">
+                Community
+            </a>
+        </li>
+
+        <li>
+            <a href="https://developers.google.com/" target="_blank">
+                Resources
+            </a>
+        </li>
+
+    </ul>
+
+    <a
+        class="joinBtn"
+        href="https://developers.google.com/"
+        target="_blank">
+
+        Join Us
+
+    </a>
+
+</nav>
+<!-- =========================================
+                HERO SECTION
+========================================= -->
+
+<section class="hero">
+
+    <div class="heroContent">
+
+        <span class="badge">
+            GDG ON CAMPUS
+        </span>
+
+        <h1>
+
+            GDG on Campus
+            <br>
+
+            Pillai College of Engineering –
+            <br>
+
+            <span class="gradientText">
+                Navi Mumbai, India
+            </span>
+
+        </h1>
+
+        <p>
+
+            GDG on Campus PCE is a student-led developer community where
+            innovation meets collaboration. We organise workshops,
+            hackathons, study jams, technical talks and community events
+            to help students become industry-ready developers.
+
+        </p>
+
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="statCard">
+
+                <h2>1700+</h2>
+                <span>Members</span>
+
+            </div>
+
+            <div class="statCard">
+
+                <h2>50+</h2>
+                <span>Events</span>
+
+            </div>
+
+            <div class="statCard">
+
+                <h2>15+</h2>
+                <span>Workshops</span>
+
+            </div>
+
+            <div class="statCard">
+
+                <h2>∞</h2>
+                <span>Memories</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="heroButtons">
+
+            <a href="#" class="primaryButton">
+
+                Join Our Community
+
+            </a>
+
+            <a href="#" class="secondaryButton">
+
+                Explore Events
+
+            </a>
+
+            <a href="#"
+
+                class="secondaryButton"
+
+                onclick="alert('Chatbot Coming Soon!');">
+
+                Talk to Our Chatbot
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Right Side Illustration -->
+
+    <div class="heroImage">
+
+        <img
+            src="1737021918phpQ7nl3f.jpeg"
+            alt="GDG Illustration">
+
+    </div>
+
+</section>
+
+<section class="about">
+
+	<h2 class="sectionTitle">
+		About GDG on Campus PCE
+	</h2>
+
+	<p class="sectionSubtitle">
+		...
+	</p>
+
+	<div class="featureGrid">
+
+		<div class="featureCard">
+
+			<div class="featureIcon blue">👥</div>
+
+			<h3>Student Community</h3>
+
+			<p>...</p>
+
+		</div>
+
+		...
+	</div>
+
+	<div class="whatWeDo">
+
+		<h2 class="sectionTitle">
+			What We Do
+		</h2>
+
+		<div class="activityGrid">
+
+			<div class="activity">
+				<i>💻</i>
+				<h4>Workshops</h4>
+			</div>
+
+			...
+
+		</div>
+
+	</div>
+
+</section>
+
+<script>
+
+		/*==========================================
+					SCROLL REVEAL
+		==========================================*/
+
+		const observer = new IntersectionObserver((entries)=>{
+
+				entries.forEach(entry=>{
+
+						if(entry.isIntersecting){
+
+								entry.target.classList.add("show");
+
+						}
+
+				});
+
+		},
+		{
+				threshold:.15
+		});
+
+		document.querySelectorAll(".fadeUp").forEach(el=>{
+
+				observer.observe(el);
+
+		});
+
+
+
+		/*==========================================
+					NAVBAR SHADOW
+		==========================================*/
+
+		window.addEventListener("scroll",()=>{
+
+				const nav=document.querySelector("nav");
+
+				if(window.scrollY>40){
+
+						nav.style.boxShadow="0 8px 30px rgba(0,0,0,.15)";
+
+				}
+				else{
+
+						nav.style.boxShadow="0 2px 15px rgba(0,0,0,.08)";
+
+				}
+
+		});
+
+
+
+		/*==========================================
+					CHATBOT BUTTON
+		==========================================*/
+
+		document.querySelectorAll(".chatbotBtn").forEach(button=>{
+
+				button.addEventListener("click",()=>{
+
+						alert("GDG Chatbot is under development.");
+
+				});
+
+		});
+
+</script>
+
+<footer>
+
+	<h2>
+
+		GDG on Campus PCE
+
+	</h2>
+
+	<p>
+
+		Inspiring students to learn, build and grow through technology,
+		open-source, innovation and collaboration.
+
+	</p>
+
+	<div class="footerLinks">
+
+		<a href="https://developers.google.com/" target="_blank">
+			Google Developers
+		</a>
+
+		<a href="https://developers.google.com/community/gdg" target="_blank">
+			GDG
+		</a>
+
+		<a href="https://developers.google.com/community" target="_blank">
+			Community
+		</a>
+
+		<a href="https://developers.google.com/events" target="_blank">
+			Events
+		</a>
+
+	</div>
+
+	<br><br>
+
+	<p style="font-size:14px;color:#8A94A6;">
+
+		© 2026 GDG on Campus PCE. Built with HTML, CSS & JavaScript.
+
+	</p>
+
+</footer>
+
+</body>
